@@ -1,0 +1,73 @@
+/**
+ * -------------------------------------------------------------
+ * TUGAS: PROGRAM KALKULATOR SEDERHANA (OOP)
+ * PENULIS: TIGA GARCIA (Iga)
+ * -------------------------------------------------------------
+ */
+
+#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
+// 1. CLASS: Kalkulator (Enkapsulasi)
+class Kalkulator {
+private:
+    double angka1, angka2;
+
+public:
+    // Method untuk set angka
+    void setAngka(double a1, double a2) {
+        angka1 = a1;
+        angka2 = a2;
+    }
+
+    // Method-method operasi (Logic di dalam Class)
+    double tambah() { return angka1 + angka2; }
+    double kurang() { return angka1 - angka2; }
+    double kali()   { return angka1 * angka2; }
+    
+    double bagi() {
+        if (angka2 != 0) {
+            return angka1 / angka2;
+        } else {
+            cout << "Error: Pembagian dengan nol!" << endl;
+            return 0;
+        }
+    }
+};
+
+// 2. MAIN FUNCTION (Bersih)
+int main() {
+    Kalkulator kal;
+    double n1, n2;
+    int pilihan;
+
+    cout << "=== KALKULATOR SEDERHANA C++ ===" << endl;
+    cout << "1. Penjumlahan (+)" << endl;
+    cout << "2. Pengurangan (-)" << endl;
+    cout << "3. Perkalian   (*)" << endl;
+    cout << "4. Pembagian   (/)" << endl;
+    cout << "Pilih Menu (1-4): "; cin >> pilihan;
+
+    cout << "Masukkan Angka Pertama: "; cin >> n1;
+    cout << "Masukkan Angka Kedua  : "; cin >> n2;
+
+    kal.setAngka(n1, n2);
+
+    cout << "\n----------------------------" << endl;
+    cout << "HASIL: ";
+
+    switch (pilihan) {
+        case 1: cout << n1 << " + " << n2 << " = " << kal.tambah(); break;
+        case 2: cout << n1 << " - " << n2 << " = " << kal.kurang(); break;
+        case 3: cout << n1 << " * " << n2 << " = " << kal.kali();   break;
+        case 4: cout << n1 << " / " << n2 << " = " << kal.bagi();   break;
+        default: cout << "Pilihan tidak valid!";
+    }
+
+    cout << "\n----------------------------" << endl;
+    cout << "Terima kasih!" << endl;
+
+    return 0;
+}
